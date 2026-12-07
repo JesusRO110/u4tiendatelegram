@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Store - Videojuegos y coleccionables</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">Pixel Store</div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#ofertas">Ofertas</a>
+    <a href="#carrito">Carrito (<span id="contador-carrito">0</span>)</a>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <!-- From Uiverse.io by chase2k25 -->
+    <div class="cosmic-plasma">
+      <span class="plasma-overlay"></span>
+      <svg class="texture-filter">
+        <filter id="plasma-texture">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.02"
+            numOctaves="4"
+            result="noise"
+          ></feTurbulence>
+          <feColorMatrix type="hueRotate" values="0" result="hue"></feColorMatrix>
+          <feGaussianBlur in="hue" stdDeviation="2" result="blur"></feGaussianBlur>
+          <feBlend in="SourceGraphic" in2="blur" mode="multiply"></feBlend>
+        </filter>
+      </svg>
+    </div>
+    <h1>Pixel Store</h1>
+    <p>Videojuegos, figuras coleccionables y accesorios para gamers. Compra desde casa, sin complicaciones, y recibe tu pedido con todo y su sorpresa.</p>
+    <!-- From Uiverse.io by StealthWorm -->
+    <a href="#catalogo" class="btn">
+      <strong>Ver catálogo</strong>
+      <div id="container-stars">
+        <div id="stars"></div>
+      </div>
+
+      <div id="glow">
+        <div class="circle"></div>
+        <div class="circle"></div>
+      </div>
+    </a>
+  </section>
+
+  <section id="ofertas" class="ofertas">
+    <h2>Ofertas de la semana</h2>
+    <p>Estas son las tres promociones que tenemos ahorita. Se aplican solas en el carrito, no necesitas ningún código.</p>
+    <div class="ofertas-grid">
+      <article class="oferta">
+        <h3>15% en la Figura Link</h3>
+        <p>La figura de Link de 25 cm tiene 15% de descuento directo. Se resta en el carrito al agregarla, sin monto mínimo.</p>
+      </article>
+      <article class="oferta">
+        <h3>2x1 en figuras coleccionables</h3>
+        <p>En figuras (Link, Funko Zelda y Mario), por cada 2 iguales la segunda va gratis. Si llevas 4 iguales, pagas 2.</p>
+      </article>
+      <article class="oferta">
+        <h3>10% en tu compra de $1,500 o más</h3>
+        <p>Si el subtotal, ya con las otras dos ofertas aplicadas, llega a $1,500 o más, te damos 10% extra en el total.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="catalogo" class="catalogo">
+    <h2>Catálogo</h2>
+    <div id="lista-productos" class="productos"></div>
+  </section>
+
+  <section id="carrito" class="carrito">
+    <h2>Tu carrito</h2>
+    <div id="lista-carrito"></div>
+    <div id="resumen" class="resumen"></div>
+    <!-- From Uiverse.io by dexter-st -->
+    <div class="btn-wrapper">
+      <button id="boton-confirmar" class="gradient-btn">Confirmar compra</button>
+      <div class="gradient-layer" aria-hidden="true"></div>
+      <div class="gradient-layer" aria-hidden="true"></div>
+      <div class="light" aria-hidden="true"></div>
+      <div class="text-overlay" aria-hidden="true">Confirmar compra</div>
+    </div>
+    <p id="mensaje-compra" class="mensaje-compra"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Pixel Store — Videojuegos y coleccionables en Ciudad Juárez.</p>
+  <p>DSW51 - Jesus Ramirez Ortega.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

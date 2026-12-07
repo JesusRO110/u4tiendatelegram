@@ -1,0 +1,1 @@
+{"description":"Tienda web de videojuegos y coleccionables con carrito, 3 ofertas y notificación a Telegram","engines":{"node":">=18"},"license":"ISC","main":"server.js","name":"pixel-store","scripts":{"start":"node server.js"},"version":"1.0.0"}

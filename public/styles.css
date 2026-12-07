@@ -1,0 +1,573 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f2f2;
+  color: #222;
+  line-height: 1.5;
+}
+
+header {
+  background: #1b1b2f;
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo { font-size: 24px; font-weight: bold; }
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 18px;
+  font-weight: bold;
+}
+nav a:hover { color: #ffd23f; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+
+.hero {
+  background: #1b1b2f;
+  color: #fff;
+  border-radius: 12px;
+  padding: 48px 32px;
+  text-align: center;
+  animation: aparecer 0.8s ease;
+  position: relative;
+  overflow: hidden;
+}
+.hero h1 { font-size: 42px; margin-bottom: 12px; }
+.hero p { font-size: 18px; max-width: 640px; margin: 0 auto 20px; }
+
+/* From Uiverse.io by chase2k25 */
+.cosmic-plasma {
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    from 45deg,
+    rgba(255, 0, 0, 0.4),
+    rgba(0, 0, 255, 0.4),
+    rgba(255, 0, 255, 0.4),
+    rgba(0, 255, 0, 0.4),
+    rgba(255, 0, 0, 0.4)
+  );
+  filter: url(#plasma-texture);
+  position: relative;
+}
+
+.plasma-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 70%
+  );
+}
+
+/* Ajuste para usarlo como fondo del hero (área del nombre) */
+.hero .cosmic-plasma {
+  position: absolute;
+  inset: 0;
+}
+.hero > *:not(.cosmic-plasma) {
+  position: relative;
+  z-index: 1;
+}
+.texture-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* From Uiverse.io by StealthWorm */
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 13rem;
+  overflow: hidden;
+  height: 3rem;
+  background-size: 300% 300%;
+  cursor: pointer;
+  backdrop-filter: blur(1rem);
+  border-radius: 5rem;
+  transition: 0.5s;
+  animation: gradient_301 5s ease infinite;
+  border: double 4px transparent;
+  background-image: linear-gradient(#212121, #212121),
+    linear-gradient(
+      137.48deg,
+      #ffdb3b 10%,
+      #fe53bb 45%,
+      #8f51ea 67%,
+      #0044ff 87%
+    );
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  position: relative;
+  text-decoration: none;
+}
+
+#container-stars {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: 0.5s;
+  backdrop-filter: blur(1rem);
+  border-radius: 5rem;
+}
+
+.btn strong {
+  z-index: 2;
+  font-family: "Avalors Personal Use", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #ffffff;
+  text-shadow: 0 0 4px white;
+}
+
+#glow {
+  position: absolute;
+  display: flex;
+  width: 12rem;
+}
+
+.btn .circle {
+  width: 100%;
+  height: 30px;
+  filter: blur(2rem);
+  animation: pulse_3011 4s infinite;
+  z-index: -1;
+}
+
+.btn .circle:nth-of-type(1) {
+  background: rgba(254, 83, 186, 0.636);
+}
+
+.btn .circle:nth-of-type(2) {
+  background: rgba(142, 81, 234, 0.704);
+}
+
+.btn:hover #container-stars {
+  z-index: 1;
+  background-color: #212121;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+.btn:active {
+  border: double 4px #fe53bb;
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  animation: none;
+}
+
+.btn:active .circle {
+  background: #fe53bb;
+}
+
+#stars {
+  position: relative;
+  background: transparent;
+  width: 200rem;
+  height: 200rem;
+}
+
+#stars::after {
+  content: "";
+  position: absolute;
+  top: -10rem;
+  left: -100rem;
+  width: 100%;
+  height: 100%;
+  animation: animStarRotate 90s linear infinite;
+}
+
+#stars::after {
+  background-image: radial-gradient(#ffffff 1px, transparent 1%);
+  background-size: 50px 50px;
+}
+
+#stars::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 170%;
+  height: 500%;
+  animation: animStar 60s linear infinite;
+}
+
+#stars::before {
+  background-image: radial-gradient(#ffffff 1px, transparent 1%);
+  background-size: 50px 50px;
+  opacity: 0.5;
+}
+
+@keyframes animStar {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-135rem);
+  }
+}
+
+@keyframes animStarRotate {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0);
+  }
+}
+
+@keyframes gradient_301 {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulse_3011 {
+  0% {
+    transform: scale(0.75);
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+  }
+
+  100% {
+    transform: scale(0.75);
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+h2 { font-size: 28px; margin: 32px 0 12px; }
+
+.ofertas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.oferta {
+  background: #fff8d6;
+  border: 2px solid #ffd23f;
+  border-radius: 10px;
+  padding: 18px;
+}
+.oferta h3 { margin-bottom: 8px; }
+
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+.tarjeta {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  animation: aparecer 0.5s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+.tarjeta img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.tarjeta-cuerpo { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tarjeta h3 { font-size: 17px; }
+.etiqueta {
+  display: inline-block;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.precio { font-size: 20px; font-weight: bold; }
+.precio-tachado { text-decoration: line-through; color: #888; font-size: 15px; font-weight: normal; }
+/* From Uiverse.io by JkHuger */
+.rainbow-hover {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff7576;
+  background-color: #2B3044;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 12px 24px;
+  position: relative;
+  line-height: 24px;
+  border-radius: 9px;
+  box-shadow: 0px 1px 2px #2B3044,
+    0px 4px 16px #2B3044;
+  transform-style: preserve-3d;
+  transform: scale(var(--s, 1)) perspective(600px)
+    rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  perspective: 600px;
+  transition: transform 0.1s;
+  margin-top: auto;
+}
+
+.rainbow-hover .sp {
+  background: linear-gradient(
+      90deg,
+      #866ee7,
+      #ea60da,
+      #ed8f57,
+      #fbd41d,
+      #2cca91
+    );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  display: block;
+}
+
+.rainbow-hover:active {
+  transition: 0.3s;
+  transform: scale(0.93);
+}
+
+.carrito { background: #fff; border-radius: 12px; padding: 24px; margin-top: 16px; }
+.item-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+.item-carrito .nombre { font-weight: bold; }
+.controles-cantidad button {
+  width: 30px; height: 30px;
+  font-size: 16px; font-weight: bold;
+  border: 1px solid #999; background: #fff;
+  border-radius: 6px; cursor: pointer;
+}
+.controles-cantidad span { margin: 0 8px; font-weight: bold; }
+.boton-quitar {
+  background: none; border: none;
+  color: #c62828; font-weight: bold; cursor: pointer;
+}
+.resumen { margin-top: 16px; font-size: 17px; }
+.resumen p { display: flex; justify-content: space-between; padding: 4px 0; }
+.resumen .descuento { color: #2e7d32; }
+.resumen .total-final { font-size: 21px; font-weight: bold; border-top: 2px solid #222; margin-top: 8px; padding-top: 8px; }
+/* From Uiverse.io by dexter-st */
+.btn-wrapper {
+  --rad: 32px;
+  --color-wrapper-border: #fff;
+  --color-btn-bg: #f00;
+  --color-btn-text: #000;
+  --color-btn-text-shadow: #fff;
+  --color-btn-inset-shadow: #558;
+  --color-layer-a: #fff;
+  --color-layer-b: #00f;
+  --color-overlay-text: #000;
+  --color-overlay-glow: #fff;
+  --color-overlay-shadow: #0004;
+  --color-overlay-highlight: #fff5;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  border: 2px solid var(--color-wrapper-border);
+  border-radius: var(--rad);
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  filter: saturate(0.65) brightness(1.8);
+  margin-top: 16px;
+}
+
+.gradient-btn {
+  position: relative;
+  z-index: -1;
+  padding: 12px 36px;
+  border: none;
+  border-radius: var(--rad);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0.15rem;
+  color: var(--color-btn-text);
+  background-color: var(--color-btn-bg);
+  background-size: 200% 200%;
+  box-shadow: inset 0 0 10px 9px var(--color-btn-inset-shadow);
+  text-shadow: 0 1px 3px var(--color-btn-text-shadow);
+  cursor: pointer;
+  mix-blend-mode: color-dodge;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.gradient-btn::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--rad);
+  background-size: 200% 200%;
+  mix-blend-mode: difference;
+  z-index: 1;
+}
+
+.gradient-layer {
+  position: absolute;
+  pointer-events: none;
+  left: -160px;
+  width: 500%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    ellipse at 65% 180%,
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a)
+  );
+  mix-blend-mode: difference;
+  animation: rotate 8s linear infinite;
+}
+
+.gradient-layer:last-child {
+  mix-blend-mode: color-dodge;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Letras siempre visibles: texto negro con doble brillo blanco y sin
+   la animación de parpadeo del original, para que no se atenúe nunca. */
+.text-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  padding: 12px 36px;
+  border-radius: var(--rad);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0.15rem;
+  color: var(--color-overlay-text);
+  text-shadow: 0 0 4px var(--color-overlay-glow), 0 0 10px var(--color-overlay-glow);
+  box-shadow:
+    inset 0 -4px 4px 0 var(--color-overlay-shadow),
+    inset 0 4px 4px 0 var(--color-overlay-highlight);
+  mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+.btn-wrapper:hover .text-overlay {
+  transform: scale(1.1);
+}
+.btn-wrapper:hover .gradient-btn {
+  color: #0000;
+  text-shadow: 0 0 0 #0000;
+}
+
+.btn-wrapper:active .text-overlay {
+  transform: scale(0.95);
+}
+.btn-wrapper:active .gradient-btn {
+  color: #0000;
+  text-shadow: 0 0 0 #0000;
+}
+
+.light {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50px;
+  width: 80%;
+  height: 1.9rem;
+  aspect-ratio: 1;
+  background-color: #fff5;
+  filter: blur(5px);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.1; }
+}
+
+/* El botón se desactiva con el carrito vacío: se ve apagado y sin animación */
+.btn-wrapper:has(.gradient-btn:disabled) {
+  opacity: 0.45;
+}
+.btn-wrapper:has(.gradient-btn:disabled) .gradient-layer,
+.btn-wrapper:has(.gradient-btn:disabled) .light {
+  animation: none;
+}
+.gradient-btn:disabled {
+  cursor: not-allowed;
+}
+.mensaje-compra { margin-top: 14px; font-weight: bold; }
+.mensaje-compra.exito { color: #2e7d32; }
+.mensaje-compra.error { color: #c62828; }
+.mensaje-compra.aviso { color: #e65100; }
+
+footer {
+  background: #1b1b2f; color: #fff;
+  text-align: center; padding: 20px; margin-top: 32px;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 30px; }
+  .hero { padding: 32px 16px; }
+  header { justify-content: center; text-align: center; }
+  nav a { margin: 0 8px; }
+}
